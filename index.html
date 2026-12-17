@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drift — sleep stories</title>
+<meta name="description" content="Slow, gentle bedtime stories written and read by real people to help you fall asleep. Listen, read, or share your own.">
+<meta property="og:title" content="Drift — sleep stories">
+<meta property="og:description" content="Slow, gentle bedtime stories to help you fall asleep.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23191a3a'/%3E%3Ccircle cx='30' cy='32' r='18' fill='%23f6e6c8'/%3E%3Ccircle cx='38' cy='26' r='16' fill='%23191a3a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="banner hide" id="paidBanner" role="status"></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Drift</a>
+  <a href="#library">Stories</a><a href="#share">Share a story</a>
+  <div class="acct"><span class="badge hide" id="premiumBadge">Unlimited</span><button id="unlockNav" class="pri hide">Unlock all · €1.89</button><button id="signin">Sign in</button><button id="signout" class="hide">Sign out</button></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Slow stories for a quiet mind</h1>
+    <p>A library of gentle bedtime stories, written and read by people who know how hard sleep can be. Pick a mood, dim your screen, and let someone else's words carry you off.</p>
+    <div class="acts"><button class="pri" id="tonight">Read me tonight's story</button><button onclick="location.hash='share'">Share your own</button></div>
+  </div>
+  <svg viewBox="0 0 600 380" role="img" aria-label="A crescent moon over sleeping hills and a small lit cottage">
+    <g fill="#ecebfa">
+      <circle class="tw" cx="60" cy="50" r="2"/><circle class="tw" cx="140" cy="110" r="1.5"/><circle class="tw" cx="220" cy="40" r="2.2"/><circle class="tw" cx="300" cy="90" r="1.4"/><circle class="tw" cx="380" cy="30" r="1.8"/><circle class="tw" cx="520" cy="140" r="1.6"/><circle class="tw" cx="570" cy="60" r="2"/><circle class="tw" cx="90" cy="170" r="1.3"/><circle class="tw" cx="260" cy="160" r="1.6"/><circle class="tw" cx="470" cy="200" r="1.3"/>
+    </g>
+    <circle cx="440" cy="110" r="62" fill="#f6e6c8"/><circle cx="466" cy="92" r="58" fill="#11122a"/>
+    <path d="M0 290 C120 230 220 250 320 280 S520 240 600 260 V380 H0Z" fill="#2c2e63"/>
+    <path d="M0 320 C150 290 260 330 380 310 S540 300 600 320 V380 H0Z" fill="#232552"/>
+    <g transform="translate(150 268)"><path d="M0 22 L22 0 L44 22 V48 H0Z" fill="#3c3f80"/><rect x="15" y="26" width="14" height="12" fill="#f2b8a2"/><rect x="30" y="2" width="6" height="14" fill="#3c3f80"/></g>
+    <path d="M0 350 C200 335 400 365 600 345 V380 H0Z" fill="#191a3a"/>
+  </svg>
+</div></header>
+
+<section id="library"><div class="wrap">
+  <h2 style="font-size:clamp(30px,4vw,40px)">Tonight's library</h2>
+  <div class="bar" id="moods"></div>
+  <div class="bar"><input id="q" type="search" placeholder="Search stories, places, authors" aria-label="Search stories">
+    <select id="len" aria-label="Story length"><option value="">Any length</option><option value="s">Under 10 min</option><option value="m">10–20 min</option><option value="l">Over 20 min</option></select>
+    <select id="access" aria-label="Free or all"><option value="">All stories</option><option value="free">Free only</option><option value="audio">With audio</option></select></div>
+  <div class="grid" id="list"></div>
+  <p class="empty" id="state">Opening the library…</p>
+</div></section>
+
+<section id="share" style="background:var(--deep)"><div class="wrap split">
+  <div>
+    <h2 style="font-size:clamp(30px,4vw,40px);margin-bottom:8px">Share a sleep story</h2>
+    <p style="color:var(--soft);margin-top:0">Write a story, upload a recording of yourself reading it, or both. Sharing is always free.</p>
+    <form id="f">
+      <label class="full">Title<input id="ft" required maxlength="80" placeholder="The lighthouse keeper's last round"></label>
+      <label>Your name or pen name<input id="fa" maxlength="40" placeholder="Anonymous"></label>
+      <label>Mood<select id="fm"></select></label>
+      <label class="full">Recording (optional, MP3, M4A, WAV or OGG, up to 50 MB)<input id="fau" type="file" accept="audio/*"></label>
+      <label class="full">Story text<textarea id="fb" maxlength="30000" placeholder="Leave a blank line between paragraphs. Long, soft sentences work best. With a recording, a short description is enough."></textarea></label>
+      <label class="full" style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input id="fok" type="checkbox" required style="width:22px;height:22px;flex:none;margin-top:2px"> I wrote this story or have the right to share it, and the recording is my own voice or used with permission.</label>
+      <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="pri" type="submit" id="fsend">Publish story</button><span class="note" id="wc">0 words</span><span id="msg" role="status"></span></div>
+    </form>
+  </div>
+  <div>
+    <h3 style="font-size:24px">What makes a good sleep story</h3>
+    <div class="tips">
+      <div><b>Nothing happens</b><span>No danger, no twist, no cliffhanger. A walk, a chore, a journey with a gentle end.</span></div>
+      <div><b>Lots of senses</b><span>The weight of a blanket, rain on glass, the smell of cedar. Small details soothe.</span></div>
+      <div><b>Slow down at the end</b><span>Shorter paragraphs, softer words and repetition in the last third.</span></div>
+      <div><b>Recording tips</b><span>Speak close to the mic, softly and slowly, in a quiet room. Leave a few seconds of silence at the end.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Drift — a shared library of sleep stories. If you're struggling with sleep for weeks at a time, it's worth talking to a doctor. · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></div></footer>
+
+<div id="reader" role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="top"><div class="wrap">
+    <button id="close">← Library</button>
+    <div class="ctl"><button class="pri" id="play">▶ Read aloud</button>
+      <label for="voice">Voice</label><select id="voice"></select>
+      <label for="rate">Pace</label><select id="rate"><option value="0.7">Very slow</option><option value="0.8" selected>Slow</option><option value="0.9">Gentle</option><option value="1">Normal</option></select>
+    </div>
+    <div class="ctl"><label for="amb">Sound</label><select id="amb"><option value="">None</option><option value="rain">Soft rain</option><option value="sea">Ocean</option><option value="brown">Warm hum</option></select>
+      <label for="timer">Sleep timer</label><select id="timer"><option value="0">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select>
+      <button id="del" class="hide">Remove</button></div>
+  </div></div>
+  <article><h2 id="rt"></h2><div class="meta" id="rm"></div>
+    <div class="admin hide" id="adminBar"><button id="toggleFree"></button><button id="toggleHide"></button></div>
+    <audio id="player" controls preload="none" class="hide"></audio><div id="body"></div></article>
+</div>
+<div id="dim"></div>
+
+<dialog id="authDlg" aria-labelledby="authT">
+  <form method="dialog" id="authForm" style="display:block;padding:0;background:none">
+    <h2 id="authT">Sign in</h2>
+    <p id="authWhy">We'll email you a sign-in link. No password needed.</p>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required>
+    <div class="row"><button class="pri" type="submit" id="sendLink">Email me a link</button><button type="button" id="authCancel">Not now</button></div>
+    <p id="authMsg" role="status"></p>
+  </form>
+</dialog>
+
+<dialog id="payDlg" aria-labelledby="payT">
+  <h2 id="payT">Unlock every story</h2>
+  <p id="payWhy">This story is part of the full library.</p>
+  <div class="price">€1.89</div>
+  <ul class="perks"><li>Every story and recording, now and in future</li><li>One payment, no subscription</li><li>Helps keep Drift running for its storytellers</li></ul>
+  <div class="row"><button class="pri" id="payGo">Continue to payment</button><button id="payCancel">Not now</button></div>
+  <p class="note">Secure payment by Stripe. You'll come straight back here afterwards.</p>
+</dialog>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
